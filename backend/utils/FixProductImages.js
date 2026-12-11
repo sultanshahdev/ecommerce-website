@@ -75,22 +75,26 @@ const pickPhoto = (title, paths, used) => {
 
 exports.fixProductImages = async () => {
     try {
-        const products = await Product.find({}).populate("category").sort({ _id: 1 })
+        const products = await Product.find({}).populate("category").sort({ _id: 1 }).lean()
         const toFix = products.filter(p => isBroken(p.thumbnail) || (p.images || []).some(isBroken))
         if (!toFix.length) return
 
         const usedByCategory = {}
-        for (const product of toFix) {
+        const updates = toFix.map(product => {
             const categoryName = product.category?.name || "home-decoration"
             usedByCategory[categoryName] = usedByCategory[categoryName] || new Set()
             const override = titleOverrides.find(([key]) => product.title.toLowerCase().includes(key))
             const path = override ? override[1] : pickPhoto(product.title, pathsFor(categoryName), usedByCategory[categoryName])
+            return {
+                updateOne: {
+                    filter: { _id: product._id },
+                    update: { thumbnail: `${CDN}/${path}/thumbnail.webp`, images: [`${CDN}/${path}/1.webp`, `${CDN}/${path}/thumbnail.webp`] },
+                },
+            }
+        })
 
-            await Product.updateOne({ _id: product._id }, {
-                thumbnail: `${CDN}/${path}/thumbnail.webp`,
-                images: [`${CDN}/${path}/1.webp`, `${CDN}/${path}/thumbnail.webp`],
-            })
-        }
+        // one round trip to the database for all products
+        await Product.bulkWrite(updates)
         console.log(`fixProductImages: updated ${toFix.length} products`)
     } catch (error) {
         console.log("fixProductImages failed", error)

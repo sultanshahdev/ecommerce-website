@@ -21,7 +21,7 @@ const { fixProductImages } = require("./utils/FixProductImages")
 const server=express()
 
 // database connection (then replace any broken product images)
-connectToDB().then(fixProductImages)
+const dbReady=connectToDB().then(fixProductImages)
 
 
 // middlewares
@@ -29,6 +29,12 @@ server.use(cors({origin:process.env.ORIGIN,credentials:true,exposedHeaders:['X-T
 server.use(express.json())
 server.use(cookieParser())
 server.use(morgan("tiny"))
+
+// on Vercel the server is paused after each response, so wait for the startup work first
+server.use(async(req,res,next)=>{
+    await dbReady
+    next()
+})
 
 // routeMiddleware
 server.use("/auth",authRoutes)
