@@ -234,8 +234,7 @@ exports.resetPassword=async(req,res)=>{
 
 exports.logout=async(req,res)=>{
     try {
-        res.cookie('token',{
-            maxAge:0,
+        res.clearCookie('token',{
             sameSite:process.env.PRODUCTION==='true'?"None":'Lax',
             httpOnly:true,
             secure:process.env.PRODUCTION==='true'?true:false

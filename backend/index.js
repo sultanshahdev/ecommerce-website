@@ -51,3 +51,6 @@ const PORT=process.env.PORT || 8000;
 server.listen(PORT,()=>{
     console.log(`server [STARTED] ~ http://localhost:${PORT}`);
 })
+
+// needed for Vercel serverless
+module.exports=server
