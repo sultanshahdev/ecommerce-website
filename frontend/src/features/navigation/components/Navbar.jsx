@@ -64,6 +64,13 @@ export const Navbar=({isProductList=false})=> {
 
 
 
+          {!loggedInUser ? (
+            // guest visitor: browse freely, login only when needed
+            <Stack flexDirection={'row'} alignItems={'center'} columnGap={2}>
+              {isProductList && <IconButton onClick={handleToggleFilters}><TuneIcon sx={{color:isProductFilterOpen?"black":""}}/></IconButton>}
+              <Button variant='contained' component={Link} to="/login">Login</Button>
+            </Stack>
+          ) : (
           <Stack flexDirection={'row'} alignItems={'center'} justifyContent={'center'} columnGap={2}>
             <Tooltip title="Open settings">
               <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
@@ -101,8 +108,8 @@ export const Navbar=({isProductList=false})=> {
                 </MenuItem>
               ))}
             </Menu>
-            <Typography variant='h6' fontWeight={300}>{is480?`${userInfo?.name.toString().split(" ")[0]}`:`Hey👋, ${userInfo?.name}`}</Typography>
-            {loggedInUser.isAdmin && <Button variant='contained'>Admin</Button>}
+            <Typography variant='h6' fontWeight={300}>{is480?`${userInfo?.name?.toString().split(" ")[0] || ''}`:`Hey👋, ${userInfo?.name}`}</Typography>
+            {loggedInUser?.isAdmin && <Button variant='contained'>Admin</Button>}
             <Stack sx={{flexDirection:"row",columnGap:"1rem",alignItems:"center",justifyContent:"center"}}>
 
             
@@ -129,6 +136,7 @@ export const Navbar=({isProductList=false})=> {
             
             </Stack>
           </Stack>
+          )}
         </Toolbar>
     </AppBar>
   );

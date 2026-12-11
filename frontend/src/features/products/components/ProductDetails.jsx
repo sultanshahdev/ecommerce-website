@@ -135,6 +135,7 @@ export const ProductDetails = () => {
     },[])
 
     const handleAddToCart=()=>{
+        if(!loggedInUser) return navigate('/login')
         const item={user:loggedInUser._id,product:id,quantity}
         dispatch(addToCartAsync(item))
         setQuantity(1)
@@ -157,6 +158,7 @@ export const ProductDetails = () => {
     }
 
     const handleAddRemoveFromWishlist=(e)=>{
+        if(!loggedInUser) return navigate('/login')
         if(e.target.checked){
             const data={user:loggedInUser?._id,product:id}
             dispatch(createWishlistItemAsync(data))

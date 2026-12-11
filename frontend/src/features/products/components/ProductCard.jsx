@@ -36,6 +36,7 @@ export const ProductCard = ({id,title,price,thumbnail,brand,stockQuantity,handle
 
     const handleAddToCart=async(e)=>{
         e.stopPropagation()
+        if(!loggedInUser) return navigate('/login')
         const data={user:loggedInUser?._id,product:id}
         dispatch(addToCartAsync(data))
     }
@@ -63,7 +64,7 @@ export const ProductCard = ({id,title,price,thumbnail,brand,stockQuantity,handle
                     {
                     !isAdminCard && 
                     <motion.div whileHover={{scale:1.3,y:-10,zIndex:100}} whileTap={{scale:1}} transition={{duration:.4,type:"spring"}}>
-                        <Checkbox onClick={(e)=>e.stopPropagation()} checked={isProductAlreadyinWishlist} onChange={(e)=>handleAddRemoveFromWishlist(e,id)} icon={<FavoriteBorder />} checkedIcon={<Favorite sx={{color:'red'}} />} />
+                        <Checkbox onClick={(e)=>{e.stopPropagation(); if(!loggedInUser){e.preventDefault(); navigate('/login')}}} checked={isProductAlreadyinWishlist} onChange={(e)=>handleAddRemoveFromWishlist(e,id)} icon={<FavoriteBorder />} checkedIcon={<Favorite sx={{color:'red'}} />} />
                     </motion.div>
                     }
                 </Stack>

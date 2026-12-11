@@ -1,6 +1,7 @@
 import { Button, IconButton, LinearProgress, Pagination, Rating, Stack, TextField, Typography, useMediaQuery } from '@mui/material'
 import React, { useEffect, useRef, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 import { createReviewAsync, resetReviewAddStatus, resetReviewDeleteStatus, resetReviewUpdateStatus, selectReviewAddStatus, selectReviewDeleteStatus, selectReviewStatus, selectReviewUpdateStatus, selectReviews } from '../ReviewSlice'
 import { ReviewItem } from './ReviewItem'
 import { LoadingButton } from '@mui/lab'
@@ -19,6 +20,7 @@ export const Reviews = ({productId,averageRating}) => {
     const [value,setValue]=useState(1)
     const {register,handleSubmit,reset,formState: { errors }} = useForm()
     const loggedInUser=useSelector(selectLoggedInUser)
+    const navigate=useNavigate()
     const reviewStatus=useSelector(selectReviewStatus)
     const ref=useRef(null)
     
@@ -171,7 +173,7 @@ export const Reviews = ({productId,averageRating}) => {
                 )
                 :
                 !loggedInUser?.isAdmin?
-                <motion.div onClick={()=>setWriteReview(!writeReview)} whileHover={{scale:1.050}} whileTap={{scale:1}} style={{width:"fit-content"}}>
+                <motion.div onClick={()=>loggedInUser?setWriteReview(!writeReview):navigate('/login')} whileHover={{scale:1.050}} whileTap={{scale:1}} style={{width:"fit-content"}}>
                         <Button  disableElevation size={is480?"medium":'large'} variant='contained' sx={{color:theme.palette.primary.light,textTransform:"none",fontSize:"1rem",borderRadius:'6px'}}  startIcon={<CreateIcon/>}>Write a review</Button>
                 </motion.div>:""
             }
