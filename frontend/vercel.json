@@ -1,6 +1,7 @@
 {
   "buildCommand": "CI=false npm run build",
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "https://ecommerce-website-weld-nu.vercel.app/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
