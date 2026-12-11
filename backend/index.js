@@ -14,13 +14,14 @@ const addressRoutes=require('./routes/Address')
 const reviewRoutes=require("./routes/Review")
 const wishlistRoutes=require("./routes/Wishlist")
 const { connectToDB } = require("./database/db")
+const { fixProductImages } = require("./utils/FixProductImages")
 
 
 // server init
 const server=express()
 
-// database connection
-connectToDB()
+// database connection (then replace any broken product images)
+connectToDB().then(fixProductImages)
 
 
 // middlewares
